@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heights Wi-Fi Zone - Stay Connected</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 30px 0 20px;
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            border-radius: 0 0 30px 30px;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+            margin: -20px -20px 30px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.3);
+        }
+
+        .tagline {
+            font-size: 14px;
+            color: #2d2d2d;
+            font-weight: 500;
+            letter-spacing: 2px;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        /* Welcome Section */
+        .welcome {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .welcome h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #d4af37;
+        }
+
+        .welcome p {
+            font-size: 14px;
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        /* Packages */
+        .packages {
+            margin-bottom: 30px;
+        }
+
+        .package-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(244, 208, 63, 0.05) 100%);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .package-card:hover {
+            transform: translateY(-5px);
+            border-color: #d4af37;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+        }
+
+        .package-card.selected {
+            border-color: #d4af37;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(244, 208, 63, 0.1) 100%);
+        }
+
+        .package-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .package-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #d4af37;
+        }
+
+        .package-price {
+            font-size: 24px;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .package-price span {
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        .package-desc {
+            font-size: 13px;
+            color: #aaa;
+            margin-top: 5px;
+        }
+
+        /* Payment Section */
+        .payment-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .payment-section.active {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .payment-section h3 {
+            color: #d4af37;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .payment-method {
+            flex: 1;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-method:hover, .payment-method.selected {
+            border-color: #d4af37;
+            background: rgba(212, 175, 55, 0.2);
+        }
+
+        .payment-method img {
+            height: 30px;
+            margin-bottom: 5px;
+        }
+
+        .payment-method span {
+            display: block;
+            font-size: 12px;
+            color: #ccc;
+        }
+
+        .payment-instructions {
+            background: rgba(212, 175, 55, 0.1);
+            border-left: 4px solid #d4af37;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .payment-instructions p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #ddd;
+            margin-bottom: 10px;
+        }
+
+        .payment-instructions strong {
+            color: #d4af37;
+            font-size: 16px;
+        }
+
+        input[type="text"], input[type="tel"] {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            color: #fff;
+            font-size: 16px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #d4af37;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        input::placeholder {
+            color: #888;
+        }
+
+        /* Buttons */
+        .btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            color: #1a1a1a;
+            border: none;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #d4af37;
+            margin-top: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Login Section */
+        .login-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .login-section h3 {
+            color: #d4af37;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        /* Contact */
+        .contact {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .contact h3 {
+            color: #d4af37;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: rgba(37, 211, 102, 0.2);
+            color: #25d366;
+            border: 2px solid #25d366;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-btn:hover {
+            background: #25d366;
+            color: #1a1a1a;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #888;
+            font-size: 12px;
+        }
+
+        .footer-links {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #d4af37;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: none;
+            width: 40px;
+            height: 40px;
+            margin: 20px auto;
+            border: 4px solid rgba(212, 175, 55, 0.2);
+            border-top: 4px solid #d4af37;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .spinner.active {
+            display: block;
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: rgba(46, 213, 115, 0.2);
+            border: 2px solid #2ed573;
+            color: #2ed573;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .success-message.active {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        .success-message h3 {
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        /* Timer */
+        .timer {
+            font-size: 24px;
+            font-weight: 700;
+            color: #d4af37;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">⚡ HEIGHTS WI-FI ZONE</div>
+            <div class="tagline">STAY CONNECTED. STAY HEIGHTS.</div>
+            <div class="status-badge">🌐 Open Network Available</div>
+        </div>
+
+        <!-- Welcome -->
+        <div class="welcome">
+            <h2>Welcome to Heights! 👋</h2>
+            <p>Ultra-fast 5G internet now available. Choose your package below and get connected in seconds.</p>
+        </div>
+
+        <!-- Success Message -->
+        <div class="success-message" id="successMessage">
+            <h3>✅ You're Connected!</h3>
+            <p>Enjoy your internet access</p>
+            <div class="timer" id="sessionTimer">Time remaining: --:--:--</div>
+        </div>
+
+        <!-- Packages -->
+        <div class="packages" id="packagesSection">
+            <div class="package-card" data-package="1day" data-price="1000">
+                <div class="package-header">
+                    <div class="package-name">1 Day</div>
+                    <div class="package-price">1,000 <span>UGX</span></div>
+                </div>
+                <div class="package-desc">Perfect for quick browsing</div>
+            </div>
+
+            <div class="package-card" data-package="1week" data-price="5000">
+                <div class="package-header">
+                    <div class="package-name">1 Week</div>
+                    <div class="package-price">5,000 <span>UGX</span></div>
+                </div>
+                <div class="package-desc">Stay online all week long</div>
+            </div>
+
+            <div class="package-card" data-package="1month" data-price="20000">
+                <div class="package-header">
+                    <div class="package-name">1 Month</div>
+                    <div class="package-price">20,000 <span>UGX</span></div>
+                </div>
+                <div class="package-desc">Non-stop connection</div>
+            </div>
+        </div>
+
+        <!-- Payment Section -->
+        <div class="payment-section" id="paymentSection">
+            <h3>💳 Complete Your Payment</h3>
+            
+            <div class="payment-methods">
+                <div class="payment-method selected" data-method="mtn">
+                    <div style="font-size: 24px; margin-bottom: 5px;">📱</div>
+                    <span>MTN MoMo</span>
+                </div>
+                <div class="payment-method" data-method="airtel">
+                    <div style="font-size: 24px; margin-bottom: 5px;">📲</div>
+                    <span>Airtel Money<br><small>(Coming Soon)</small></span>
+                </div>
+            </div>
+
+            <div class="payment-instructions" id="mtnInstructions">
+                <p><strong>Step 1:</strong> Dial <strong>*165#</strong> on your MTN phone</p>
+                <p><strong>Step 2:</strong> Send <strong><span id="selectedPrice">1,000</span> UGX</strong> to <strong>0760251254</strong></p>
+                <p><strong>Step 3:</strong> Enter your Transaction ID below</p>
+            </div>
+
+            <input type="tel" id="phoneNumber" placeholder="Your Phone Number (0788...)" maxlength="10">
+            <input type="text" id="transactionId" placeholder="Transaction ID (e.g., MP240123.4567.A12345)">
+
+            <button class="btn" onclick="verifyPayment()">🚀 Activate Internet</button>
+            <button class="btn btn-secondary" onclick="backToPackages()">← Choose Different Package</button>
+
+            <div class="spinner" id="loadingSpinner"></div>
+        </div>
+
+        <!-- Login Section -->
+        <div class="login-section" id="loginSection">
+            <h3>🔑 Already Paid?</h3>
+            <input type="tel" id="loginPhone" placeholder="Enter Your Phone Number">
+            <button class="btn" onclick="loginUser()">Log In</button>
+        </div>
+
+        <!-- Contact -->
+        <div class="contact">
+            <h3>Need Help?</h3>
+            <a href="tel:0788479343" class="contact-btn">📞 Call Support</a>
+            <a href="https://wa.me/256788479343" class="contact-btn">💬 WhatsApp</a>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#support">Support</a>
+                <a href="#terms">Terms</a>
+            </div>
+            <p>Heights Comfort Accommodation</p>
+            <p>Uganda | Qatar</p>
+            <p style="margin-top: 10px; color: #666;">Powered by Omada Controller</p>
+        </div>
+    </div>
+
+    <script>
+        let selectedPackage = null;
+        let selectedPrice = 0;
+
+        // Package Selection
+        document.querySelectorAll('.package-card').forEach(card => {
+            card.addEventListener('click', function() {
+                document.querySelectorAll('.package-card').forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+                
+                selectedPackage = this.dataset.package;
+                selectedPrice = this.dataset.price;
+                
+                document.getElementById('selectedPrice').textContent = selectedPrice.toLocaleString();
+                document.getElementById('paymentSection').classList.add('active');
+                document.getElementById('loginSection').style.display = 'none';
+                
+                // Smooth scroll to payment section
+                document.getElementById('paymentSection').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+        });
+
+        // Payment Method Selection
+        document.querySelectorAll('.payment-method').forEach(method => {
+            method.addEventListener('click', function() {
+                if (this.dataset.method === 'airtel') {
+                    alert('Airtel Money integration coming soon! Please use MTN MoMo for now.');
+                    return;
+                }
+                document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        function backToPackages() {
+            document.getElementById('paymentSection').classList.remove('active');
+            document.getElementById('loginSection').style.display = 'block';
+            document.querySelectorAll('.package-card').forEach(c => c.classList.remove('selected'));
+        }
+
+        function verifyPayment() {
+            const phone = document.getElementById('phoneNumber').value;
+            const txId = document.getElementById('transactionId').value;
+
+            if (!phone || !txId) {
+                alert('Please enter both your phone number and transaction ID');
+                return;
+            }
+
+            if (phone.length < 10 || !phone.startsWith('0')) {
+                alert('Please enter a valid Ugandan phone number (e.g., 0788479343)');
+                return;
+            }
+
+            // Show loading
+            document.getElementById('loadingSpinner').classList.add('active');
+            document.querySelector('.btn').disabled = true;
+
+            // Simulate payment verification (In production, this would call your backend API)
+            setTimeout(() => {
+                document.getElementById('loadingSpinner').classList.remove('active');
+                
+                // Store session data
+                const sessionData = {
+                    phone: phone,
+                    package: selectedPackage,
+                    startTime: new Date().getTime(),
+                    duration: getDurationInMs(selectedPackage)
+                };
+                sessionStorage.setItem('wifiSession', JSON.stringify(sessionData));
+
+                // Show success and redirect
+                showSuccessAndConnect();
+            }, 2000);
+        }
+
+        function loginUser() {
+            const phone = document.getElementById('loginPhone').value;
+            
+            if (!phone || phone.length < 10) {
+                alert('Please enter a valid phone number');
+                return;
+            }
+
+            // Check if session exists
+            const session = sessionStorage.getItem('wifiSession');
+            if (session) {
+                const data = JSON.parse(session);
+                if (data.phone === phone) {
+                    showSuccessAndConnect();
+                } else {
+                    alert('No active session found for this number. Please purchase a package.');
+                }
+            } else {
+                alert('No active session found. Please purchase a package.');
+            }
+        }
+
+        function showSuccessAndConnect() {
+            document.getElementById('packagesSection').style.display = 'none';
+            document.getElementById('paymentSection').style.display = 'none';
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('successMessage').classList.add('active');
+
+            startTimer();
+
+            // In production, redirect to Omada authentication URL with proper parameters
+            // Example: window.location.href = 'http://YOUR_CONTROLLER_IP:8043/guest/s/default/?cmd=authorize&mac=' + clientMac;
+            
+            // For demo purposes, simulate connection after 3 seconds
+            setTimeout(() => {
+                // Uncomment this in production with actual Omada redirect URL
+                // window.location.href = getOmadaAuthUrl();
+                console.log('User connected! Redirect to: ', getOmadaAuthUrl());
+            }, 3000);
+        }
+
+        function getDurationInMs(packageType) {
+            const durations = {
+                '1day': 24 * 60 * 60 * 1000,
+                '1week': 7 * 24 * 60 * 60 * 1000,
+                '1month': 30 * 24 * 60 * 60 * 1000
+            };
+            return durations[packageType] || 0;
+        }
+
+        function startTimer() {
+            const session = JSON.parse(sessionStorage.getItem('wifiSession'));
+            if (!session) return;
+
+            const updateTimer = () => {
+                const now = new Date().getTime();
+                const elapsed = now - session.startTime;
+                const remaining = session.duration - elapsed;
+
+                if (remaining <= 0) {
+                    document.getElementById('sessionTimer').textContent = 'Session Expired';
+                    sessionStorage.removeItem('wifiSession');
+                    return;
+                }
+
+                const hours = Math.floor(remaining / (1000 * 60 * 60));
+                const minutes = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((remaining % (1000 * 60)) / 1000);
+
+                document.getElementById('sessionTimer').textContent = 
+                    `Time remaining: ${hours}h ${minutes}m ${seconds}s`;
+
+                setTimeout(updateTimer, 1000);
+            };
+
+            updateTimer();
+        }
+
+        function getOmadaAuthUrl() {
+            // This should be configured with your actual Omada Controller details
+            const controllerIp = 'YOUR_CONTROLLER_IP'; // e.g., '192.168.0.1'
+            const clientMac = getClientMac(); // You'll need to extract this from URL params
+            const apMac = 'YOUR_AP_MAC'; // Your EAP225 MAC address
+            
+            return `http://${controllerIp}:8043/guest/s/default/?cmd=authorize&mac=${clientMac}&apmac=${apMac}`;
+        }
+
+        function getClientMac() {
+            // Extract MAC from URL parameters passed by Omada
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('mac') || 'unknown';
+        }
+
+        // Check for existing session on page load
+        window.addEventListener('load', function() {
+            const session = sessionStorage.getItem('wifiSession');
+            if (session) {
+                const data = JSON.parse(session);
+                const now = new Date().getTime();
+                const elapsed = now - data.startTime;
+                
+                if (elapsed < data.duration) {
+                    showSuccessAndConnect();
+                } else {
+                    sessionStorage.removeItem('wifiSession');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
