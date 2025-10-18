@@ -1,1 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heights Wi-Fi Zone</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            border-radius: 0 0 30px 30px;
+            margin: -20px -20px 30px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-bottom: 5px;
+        }
+
+        .tagline {
+            font-size: 12px;
+            color: #2d2d2d;
+            letter-spacing: 2px;
+        }
+
+        .welcome {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+        }
+
+        .welcome h2 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #d4af37;
+        }
+
+        .welcome p {
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        .packages {
+            margin-bottom: 30px;
+        }
+
+        .package-card {
+            background: rgba(212, 175, 55, 0.1);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .package-card:hover {
+            transform: translateY(-5px);
+            border-color: #d4af37;
+        }
+
+        .package-card.selected {
+            border-color: #d4af37;
+            background: rgba(212, 175, 55, 0.2);
+        }
+
+        .package-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .package-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #d4af37;
+        }
+
+        .package-price {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .package-desc {
+            font-size: 13px;
+            color: #aaa;
+            margin-top: 5px;
+        }
+
+        .payment-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .payment-section.active {
+            display: block;
+        }
+
+        .payment-section h3 {
+            color: #d4af37;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .payment-method {
+            flex: 1;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .payment-method.selected {
+            border-color: #d4af37;
+            background: rgba(212, 175, 55, 0.2);
+        }
+
+        .payment-method span {
+            display: block;
+            font-size: 12px;
+            color: #ccc;
+        }
+
+        .payment-instructions {
+            background: rgba(212, 175, 55, 0.1);
+            border-left: 4px solid #d4af37;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .payment-instructions p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #ddd;
+            margin-bottom: 10px;
+        }
+
+        .payment-instructions strong {
+            color: #d4af37;
+            font-size: 16px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            color: white;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #d4af37;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            color: #1a1a1a;
+            border: none;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #d4af37;
+            margin-top: 10px;
+        }
+
+        .login-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .login-section h3 {
+            color: #d4af37;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .contact {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .contact h3 {
+            color: #d4af37;
+            margin-bottom: 15px;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: rgba(37, 211, 102, 0.2);
+            color: #25d366;
+            border: 2px solid #25d366;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 5px;
+        }
+
+        .contact-btn:hover {
+            background: #25d366;
+            color: #1a1a1a;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #888;
+            font-size: 12px;
+        }
+
+        .footer-links a {
+            color: #d4af37;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        .success-message {
+            display: none;
+            background: rgba(46, 213, 115, 0.2);
+            border: 2px solid #2ed573;
+            color: #2ed573;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .success-message.active {
+            display: block;
+        }
+
+        .timer {
+            font-size: 20px;
+            font-weight: bold;
+            color: #d4af37;
+            margin-top: 10px;
+        }
+
+        .spinner {
+            display: none;
+            width: 40px;
+            height: 40px;
+            margin: 20px auto;
+            border: 4px solid rgba(212, 175, 55, 0.2);
+            border-top: 4px solid #d4af37;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .spinner.active {
+            display: block;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">HEIGHTS WI-FI ZONE</div>
+            <div class="tagline">STAY CONNECTED. STAY HEIGHTS.</div>
+        </div>
+
+        <div class="welcome">
+            <h2>Welcome to Heights!</h2>
+            <p>Ultra-fast 5G internet. Choose your package and get connected in seconds.</p>
+        </div>
+
+        <div class="success-message" id="successMessage">
+            <h3>You are Connected!</h3>
+            <p>Enjoy your internet access</p>
+            <div class="timer" id="sessionTimer">Time remaining: --:--:--</div>
+        </div>
+
+        <div class="packages" id="packagesSection">
+            <div class="package-card" data-package="1day" data-price="1000">
+                <div class="package-header">
+                    <div class="package-name">1 Day</div>
+                    <div class="package-price">1,000 UGX</div>
+                </div>
+                <div class="package-desc">Perfect for quick browsing</div>
+            </div>
+
+            <div class="package-card" data-package="1week" data-price="5000">
+                <div class="package-header">
+                    <div class="package-name">1 Week</div>
+                    <div class="package-price">5,000 UGX</div>
+                </div>
+                <div class="package-desc">Stay online all week long</div>
+            </div>
+
+            <div class="package-card" data-package="1month" data-price="20000">
+                <div class="package-header">
+                    <div class="package-name">1 Month</div>
+                    <div class="package-price">20,000 UGX</div>
+                </div>
+                <div class="package-desc">Non-stop connection</div>
+            </div>
+        </div>
+
+        <div class="payment-section" id="paymentSection">
+            <h3>Complete Your Payment</h3>
+            
+            <div class="payment-methods">
+                <div class="payment-method selected" data-method="mtn">
+                    <div style="font-size: 24px;">📱</div>
+                    <span>MTN MoMo</span>
+                </div>
+                <div class="payment-method" data-method="airtel">
+                    <div style="font-size: 24px;">📲</div>
+                    <span>Airtel Money<br>Coming Soon</span>
+                </div>
+            </div>
+
+            <div class="payment-instructions">
+                <p><strong>Step 1:</strong> Dial <strong>*165#</strong> on your MTN phone</p>
+                <p><strong>Step 2:</strong> Send <strong><span id="selectedPrice">1,000</span> UGX</strong> to <strong>0760251254</strong></p>
+                <p><strong>Step 3:</strong> Enter your Transaction ID below</p>
+            </div>
+
+            <input type="tel" id="phoneNumber" placeholder="Your Phone Number (0788...)">
+            <input type="text" id="transactionId" placeholder="Transaction ID">
+
+            <button class="btn" onclick="verifyPayment()">Activate Internet</button>
+            <button class="btn btn-secondary" onclick="backToPackages()">Choose Different Package</button>
+
+            <div class="spinner" id="loadingSpinner"></div>
+        </div>
+
+        <div class="login-section" id="loginSection">
+            <h3>Already Paid?</h3>
+            <input type="tel" id="loginPhone" placeholder="Enter Your Phone Number">
+            <button class="btn" onclick="loginUser()">Log In</button>
+        </div>
+
+        <div class="contact">
+            <h3>Need Help?</h3>
+            <a href="tel:0788479343" class="contact-btn">Call Support</a>
+            <a href="https://wa.me/256788479343" class="contact-btn">WhatsApp</a>
+        </div>
+
+        <div class="footer">
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#support">Support</a>
+                <a href="#terms">Terms</a>
+            </div>
+            <p>Heights Comfort Accommodation</p>
+            <p>Uganda | Qatar</p>
+        </div>
+    </div>
+
+    <script>
+        var selectedPackage = null;
+        var selectedPrice = 0;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            var cards = document.querySelectorAll('.package-card');
+            cards.forEach(function(card) {
+                card.addEventListener('click', function() {
+                    cards.forEach(function(c) {
+                        c.classList.remove('selected');
+                    });
+                    this.classList.add('selected');
+                    
+                    selectedPackage = this.getAttribute('data-package');
+                    selectedPrice = this.getAttribute('data-price');
+                    
+                    document.getElementById('selectedPrice').textContent = parseInt(selectedPrice).toLocaleString();
+                    document.getElementById('paymentSection').classList.add('active');
+                    document.getElementById('loginSection').style.display = 'none';
+                });
+            });
+
+            var methods = document.querySelectorAll('.payment-method');
+            methods.forEach(function(method) {
+                method.addEventListener('click', function() {
+                    if (this.getAttribute('data-method') === 'airtel') {
+                        alert('Airtel Money coming soon! Please use MTN MoMo.');
+                        return;
+                    }
+                    methods.forEach(function(m) {
+                        m.classList.remove('selected');
+                    });
+                    this.classList.add('selected');
+                });
+            });
+        });
+
+        function backToPackages() {
+            document.getElementById('paymentSection').classList.remove('active');
+            document.getElementById('loginSection').style.display = 'block';
+            var cards = document.querySelectorAll('.package-card');
+            cards.forEach(function(c) {
+                c.classList.remove('selected');
+            });
+        }
+
+        function verifyPayment() {
+            var phone = document.getElementById('phoneNumber').value;
+            var txId = document.getElementById('transactionId').value;
+
+            if (!phone || !txId) {
+                alert('Please enter both your phone number and transaction ID');
+                return;
+            }
+
+            if (phone.length < 10) {
+                alert('Please enter a valid phone number');
+                return;
+            }
+
+            document.getElementById('loadingSpinner').classList.add('active');
+
+            setTimeout(function() {
+                document.getElementById('loadingSpinner').classList.remove('active');
+                
+                var sessionData = {
+                    phone: phone,
+                    package: selectedPackage,
+                    startTime: new Date().getTime(),
+                    duration: getDurationInMs(selectedPackage)
+                };
+                sessionStorage.setItem('wifiSession', JSON.stringify(sessionData));
+
+                showSuccessAndConnect();
+            }, 2000);
+        }
+
+        function loginUser() {
+            var phone = document.getElementById('loginPhone').value;
+            
+            if (!phone || phone.length < 10) {
+                alert('Please enter a valid phone number');
+                return;
+            }
+
+            var session = sessionStorage.getItem('wifiSession');
+            if (session) {
+                var data = JSON.parse(session);
+                if (data.phone === phone) {
+                    showSuccessAndConnect();
+                } else {
+                    alert('No active session found. Please purchase a package.');
+                }
+            } else {
+                alert('No active session found. Please purchase a package.');
+            }
+        }
+
+        function showSuccessAndConnect() {
+            document.getElementById('packagesSection').style.display = 'none';
+            document.getElementById('paymentSection').style.display = 'none';
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('successMessage').classList.add('active');
+
+            startTimer();
+        }
+
+        function getDurationInMs(packageType) {
+            var durations = {
+                '1day': 24 * 60 * 60 * 1000,
+                '1week': 7 * 24 * 60 * 60 * 1000,
+                '1month': 30 * 24 * 60 * 60 * 1000
+            };
+            return durations[packageType] || 0;
+        }
+
+        function startTimer() {
+            var session = JSON.parse(sessionStorage.getItem('wifiSession'));
+            if (!session) return;
+
+            function updateTimer() {
+                var now = new Date().getTime();
+                var elapsed = now - session.startTime;
+                var remaining = session.duration - elapsed;
+
+                if (remaining <= 0) {
+                    document.getElementById('sessionTimer').textContent = 'Session Expired';
+                    sessionStorage.removeItem('wifiSession');
+                    return;
+                }
+
+                var hours = Math.floor(remaining / (1000 * 60 * 60));
+                var minutes = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
+                var seconds = Math.floor((remaining % (1000 * 60)) / 1000);
+
+                document.getElementById('sessionTimer').textContent = 
+                    'Time remaining: ' + hours + 'h ' + minutes + 'm ' + seconds + 's';
+
+                setTimeout(updateTimer, 1000);
+            }
+
+            updateTimer();
+        }
+    </script>
+</body>
+</html>
